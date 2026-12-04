@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>फुटबॉल शूट ऑटो-क्लिकर (Auto-Clicker)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1b4332;
+      color: #ffffff;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 450px;
+      margin: auto;
+      background: #2d6a4f;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .controls {
+      background: #1b4332;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    input[type="range"] {
+      width: 100%;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+      transition: transform 0.1s;
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+    #startBtn {
+      background-color: #52b788;
+      color: #081c15;
+    }
+    #stopBtn {
+      background-color: #e63946;
+      color: white;
+    }
+    #resetBtn {
+      background-color: #ffb703;
+      color: #000;
+    }
+    .goal-area {
+      background: #40916c;
+      border: 4px dashed #ffffff;
+      border-radius: 12px;
+      padding: 30px 10px;
+      margin-top: 15px;
+    }
+    #footballBtn {
+      font-size: 60px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    .stats {
+      font-size: 20px;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>⚽ फुटबॉल शूट ऑटो-क्लिकर</h1>
+    <p>तेज़ किक मारने के लिए स्पीड सेट करें और शुरू करें</p>
+
+    <div class="controls">
+      <label for="speedRange">शूट स्पीड: <span id="speedValue">10</span> किक / सेकंड</label>
+      <input type="range" id="speedRange" min="1" max="50" value="10">
+      <br><br>
+      <button id="startBtn">शुरू करें (Start)</button>
+      <button id="stopBtn">रोकें (Stop)</button>
+      <button id="resetBtn">रीसेट (Reset)</button>
+    </div>
+
+    <div class="goal-area">
+      <p>टारगेट (यहाँ ऑटो-शूट होगा):</p>
+      <button id="footballBtn">⚽</button>
+      <div class="stats">कुल गोल / शॉट्स: <span id="shotCount">0</span></div>
+    </div>
+  </div>
+
+  <script>
+    let clickInterval = null;
+    let shots = 0;
+
+    const speedRange = document.getElementById('speedRange');
+    const speedValue = document.getElementById('speedValue');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const footballBtn = document.getElementById('footballBtn');
+    const shotCount = document.getElementById('shotCount');
+
+    // स्पीड अपडेट करें
+    speedRange.addEventListener('input', () => {
+      speedValue.textContent = speedRange.value;
+      if (clickInterval) {
+        stopClicking();
+        startClicking();
+      }
+    });
+
+    // फुटबॉल पर क्लिक होने का एक्शन
+    footballBtn.addEventListener('click', () => {
+      shots++;
+      shotCount.textContent = shots;
+      footballBtn.style.transform = 'scale(1.2)';
+      setTimeout(() => {
+        footballBtn.style.transform = 'scale(1)';
+      }, 50);
+    });
+
+    function startClicking() {
+      if (clickInterval) return;
+      const cps = parseInt(speedRange.value);
+      const delay = 1000 / cps;
+      clickInterval = setInterval(() => {
+        footballBtn.click();
+      }, delay);
+    }
+
+    function stopClicking() {
+      clearInterval(clickInterval);
+      clickInterval = null;
+    }
+
+    startBtn.addEventListener('click', startClicking);
+    stopBtn.addEventListener('click', stopClicking);
+    resetBtn.addEventListener('click', () => {
+      stopClicking();
+      shots = 0;
+      shotCount.textContent = shots;
+    });
+  </script>
+
+</body>
+</html>
